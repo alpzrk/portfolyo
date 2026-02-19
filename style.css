@@ -1,0 +1,355 @@
+/* CSS değişkenleri */
+:root {
+  /* Renk Tanımlamaları */
+  --primary-color: #46bae3; /* Ana turkuaz rengimiz */
+  --bg-dark: #1a1a1a; /* Sayfa arka planı */
+  --bg-card: #222831; /* Kart arka planı */
+  --text-main: #eeeeee; /* Ana yazı rengi */
+  --text-dim: #adb5bd; /* Daha sönük yazılar için gri */
+
+  /* Boşluk ve Yuvarlama Tanımlamaları */
+  --card-radius: 15px;
+  --transition-speed: 0.3s;
+}
+
+/* Genel sayfa ayarları */
+html {
+  scroll-behavior: smooth; /* Sayfa içi geçişleri kaydırarak yap */
+}
+
+body {
+  background-color: var(--bg-dark); /* Arka planı koyu gri/siyah yap */
+  background-image:
+    radial-gradient(at 0% 0%, rgba(0, 173, 181, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 173, 181, 0.1) 0px, transparent 50%);
+  color: var(--text-main); /* Yazı rengini beyaz yap */
+  font-family:
+    "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Modern bir yazı tipi */
+  display: flex; /* İçindekileri hizalamak için esnek kutu yap */
+  flex-direction: column; /* Öğeleri alt alta diz */
+  align-items: center; /* Yatayda ortala */
+  justify-content: center; /* Dikeyde ortala */
+  min-height: 100vh; /* Ekranın tamamını kapla */
+  margin: 0; /* Kenar boşluklarını sıfırla */
+  padding: 40px 0; /* Sayfanın en alt ve en üstünden biraz boşluk */
+  padding-top: 90px; /* Önemli: Menü üste bindiği için body'ye biraz üst boşluk verelim */
+}
+
+/* Başlık stili (h1) */
+h1 {
+  color: var(--primary-color); /* Turkuaz bir renk ver (Mühendis mavisi!) */
+  font-size: 3rem; /* Yazıyı büyüt */
+  margin-bottom: 10px; /* Alttaki yazıyla arasına boşluk koy */
+}
+
+/* Paragraf stili (p) */
+p {
+  font-size: 1.2rem;
+  color: var(--text-main);
+  max-width: 600px; /* Yazı çok yayılmasın, dar bir alanda kalsın */
+  text-align: center; /* Metni ortala */
+}
+
+.card {
+  background-color: var(
+    --bg-card
+  ); /* Kartın arka planı body'den biraz daha açık olsun */
+  padding: 30px; /* Kartın içindeki yazıların kenarlara yapışmaması için */
+  margin: 20px; /* Kartlar arasındaki dış boşluk */
+  width: 80%; /* Kartın genişliği ekranın %80'i kadar olsun */
+  max-width: 500px; /* Ama asla 500px'i geçmesin */
+  border-radius: var(
+    --card-radius
+  ); /* Köşeleri yumuşat (Şıklığın sırrı burada!) */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Hafif bir gölge ile derinlik kat */
+  text-align: center;
+  border-left: 5px solid var(--primary-color); /* Kartın soluna renkli bir çizgi çek */
+  transition:
+    transform var(--transition-speed) ease,
+    box-shadow var(--transition-speed) ease; /* Değişimin yumuşak olması için */
+}
+
+.card:hover {
+  transform: translateY(-10px); /* Kartı 10 piksel yukarı kaydır */
+  box-shadow: 0 10px 25px rgba(0, 173, 181, 0.4); /* Gölgeyi belirginleştir ve rengini değiştir */
+  cursor: pointer; /* Fare imlecini el işaretine çevir */
+}
+
+/* Başlıkları biraz daha netleştirelim */
+h2 {
+  color: var(--primary-color);
+  margin-top: 0;
+}
+
+.subtitle {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+}
+
+/* Yeteneklerin yan yana dizilmesi için kutu */
+.skills-container {
+  display: flex; /* Yan yana dizilimi sağlar */
+  flex-wrap: wrap; /* Sığmazsa alt satıra geç */
+  justify-content: center;
+  gap: 10px; /* Kutular arasındaki boşluk */
+  margin-top: 15px;
+}
+
+/* Tekil yetenek kutucukları */
+.skill-tag {
+  background-color: #393e46;
+  color: var(--primary-color);
+  padding: 8px 15px;
+  border-radius: 20px; /* Tam yuvarlak köşeler */
+  font-size: 0.9rem;
+  font-weight: bold;
+  border: 1px solid var(--primary-color);
+}
+
+.skill-tag:hover {
+  background-color: var(--primary-color);
+  color: #eeeeee;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column; /* Linkleri alt alta diz */
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.contact-item {
+  color: #eeeeee;
+  text-decoration: none; /* Alt çizgiyi kaldır */
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: color 0.3s;
+}
+
+.contact-item i {
+  color: var(--primary-color); /* İkonların rengi turkuaz olsun */
+  font-size: 1.3rem;
+}
+
+.contact-item:hover {
+  color: var(--primary-color); /* Linkin üzerine gelince yazı da parlasın */
+}
+
+/* Navigasyon Çubuğu Ana Kutusu */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  /* 1. Saydam Arka Plan: Sondaki 0.8 değeri %80 görünürlük sağlar */
+  background-color: rgba(34, 40, 49, 0.8);
+
+  /* 2. Cam Efekti: Arkadaki içeriği bulanıklaştırır */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* Safari desteği için */
+
+  /* 3. Diğer özellikler zaten vardı */
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 15px 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Çok ince bir alt çizgi */
+}
+
+/* Sol taraftaki Logo/İsim kısmı */
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #eeeeee;
+}
+
+.nav-logo span {
+  color: var(--primary-color); /* Sadece noktayı turkuaz yap */
+}
+
+/* Sağ taraftaki link listesi */
+.nav-links {
+  display: flex;
+  list-style: none; /* Listenin başındaki noktaları kaldır */
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none; /* Alt çizgiyi kaldır */
+  color: #eeeeee;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary-color); /* Üzerine gelince parlasın */
+}
+
+/* Bölüm Başlığı */
+.section-title {
+  text-align: center;
+  margin-top: 40px;
+  color: var(--primary-color);
+}
+
+/* Proje Izgarası */
+.projects-grid {
+  display: grid;
+  /* Ekran genişliğine göre otomatik sığdır: en az 250px genişlikte olsunlar */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 90%;
+  max-width: 1000px;
+  margin: 20px auto;
+}
+
+/* Proje Kartı Stili */
+.project-card {
+  background-color: #222831;
+  padding: 20px;
+  border-radius: 12px;
+  border-bottom: 4px solid var(--primary-color); /* Alt kısma renkli bir çizgi */
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.project-card:hover {
+  transform: scale(1.05); /* Üzerine gelince hafifçe büyüsün */
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(0, 173, 181, 0.3); /* Dışa doğru bir parlama (Glow) */
+  border-color: var(--primary-color);
+}
+
+.project-icon {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.project-tags {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.project-tags span {
+  background: #393e46;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  border-radius: 5px;
+  color: var(--primary-color);
+}
+
+/* ID verdiğimiz tüm bölümler için ortak ayar */
+[id] {
+  scroll-margin-top: 110px; /* Navbar yüksekliğinden biraz daha fazla bir değer veriyoruz */
+}
+
+/* --- MOBİL AYARLAR (Ekran 768px'den küçükse çalışır) --- */
+@media (max-width: 768px) {
+  /* 1. Navbar'ı mobil için düzenleyelim */
+  .navbar {
+    flex-direction: column; /* Logo üstte, linkler altta olsun */
+    padding: 10px 0;
+  }
+
+  .nav-links {
+    gap: 10px;
+    padding: 0;
+    margin-top: 10px;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem; /* Yazıları biraz küçültelim */
+  }
+
+  /* 2. Kartların genişliğini artıralım */
+  .card {
+    width: 70%; /* Mobilde ekranın %90'ını kaplasın */
+    padding: 20px;
+    margin: 10px auto;
+  }
+
+  /* 3. Proje Izgarasını tek sütuna düşürelim */
+  .projects-grid {
+    grid-template-columns: 1fr; /* Her satıra tek proje gelsin */
+    width: 75%;
+  }
+
+  /* 4. Başlık boyutlarını mobilde biraz küçültelim */
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  /* Navbar aşağı kaydığı için body boşluğunu artıralım */
+  body {
+    padding-top: 120px;
+  }
+}
+
+/* Animasyon Tanımı */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px); /* 30 piksel aşağıdan başla */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* Kendi yerine gel */
+  }
+}
+
+/* Kartlara bu animasyonu uygula */
+.card {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Her kartın farklı zamanlarda gelmesi için (Stagger Effect) */
+.card:nth-child(1) {
+  animation-delay: 0.5s;
+}
+.card:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.card:nth-child(3) {
+  animation-delay: 0.9s;
+}
+
+/* Özel Yetenek Renkleri */
+.skill-tag[data-skill="cpp"]:hover {
+  border-color: #00599c;
+  color: #00599c;
+}
+.skill-tag[data-skill="html"]:hover {
+  border-color: #e34f26;
+  color: #e34f26;
+}
+.skill-tag[data-skill="css"]:hover {
+  border-color: #1572b6;
+  color: #1572b6;
+}
+.skill-tag[data-skill="c"]:hover {
+  border-color: #f7df1e;
+  color: #f7df1e;
+}
+
+.course-list {
+  text-align: left;
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.education-item h3 {
+  margin-bottom: 5px;
+}
